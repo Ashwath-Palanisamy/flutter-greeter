@@ -43,9 +43,14 @@ class _WrapperState extends State<Wrapper> {
               ignoring: !isUnlocked,
               child: AnimatedOpacity(
                 opacity: isUnlocked ? 1.0 : 0.0,
-                duration: const Duration(milliseconds: 200),
+                duration: const Duration(milliseconds: 360),
                 curve: Curves.easeOut,
-                child: Center(child: const Loginscreen()),
+                child: AnimatedSlide(
+                  offset: isUnlocked ? Offset.zero : const Offset(0, 0.035),
+                  duration: const Duration(milliseconds: 420),
+                  curve: Curves.easeOutCubic,
+                  child: const Center(child: Loginscreen()),
+                ),
               ),
             ),
           ],

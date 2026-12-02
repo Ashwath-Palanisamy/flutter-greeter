@@ -15,28 +15,38 @@ class _LoginscreenState extends State<Loginscreen> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        final width = constraints.maxWidth < 620
+            ? constraints.maxWidth * 0.92
+            : 540.0;
+        final height = constraints.maxHeight < 620
+            ? constraints.maxHeight * 0.9
+            : 570.0;
         return Container(
-          width: constraints.maxWidth * 0.65,
-          height: constraints.maxHeight * 0.52,
+          width: width,
+          height: height,
           decoration: BoxDecoration(
-            color: Color(0xFF2E2B44),
-            borderRadius: BorderRadius.circular(16),
+            color: const Color(0xF016171D),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white.withAlpha(28)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(110),
+                blurRadius: 38,
+                offset: const Offset(0, 18),
+              ),
+            ],
           ),
-          padding: EdgeInsets.all(16),
-          child: Row(
-            mainAxisAlignment: .start,
-            crossAxisAlignment: .center,
+          padding: const EdgeInsets.fromLTRB(26, 24, 26, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Left side Elements
-              Leftpanel(),
-              
-
-              VerticalDivider(),
-              // Center Elements
-              Centerpanel(),
-              VerticalDivider(),
-              Rightpanel(),
-              
+              const Rightpanel(),
+              const SizedBox(height: 10),
+              Divider(color: Colors.white.withAlpha(20), height: 1),
+              const Centerpanel(),
+              Divider(color: Colors.white.withAlpha(20), height: 1),
+              const SizedBox(height: 16),
+              const Leftpanel(),
             ],
           ),
         );
