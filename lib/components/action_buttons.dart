@@ -9,7 +9,8 @@ class ActionButtons extends StatefulWidget {
     super.key,
     required this.name,
     required this.icon,
-    required this.color, required this.onTap,
+    required this.color,
+    required this.onTap,
   });
 
   @override
@@ -22,32 +23,56 @@ class _ActionButtonsState extends State<ActionButtons> {
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
-      // Pop animation
-      duration: Duration(milliseconds: 150),
+      duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
       scale: isHovered ? 1.06 : 1.0,
-      child: Container(
-        // outer box decoration
-        width: 100,
-        height: 100,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        width: 74,
+        height: 62,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: widget.color,
+          borderRadius: BorderRadius.circular(12),
+          color: Color.lerp(
+            const Color(0xFF22242D),
+            const Color(0xFF2A2C36),
+            isHovered ? 1 : 0,
+          ),
+          border: Border.all(
+            color: widget.color.withAlpha(isHovered ? 110 : 35),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: widget.color.withAlpha(isHovered ? 28 : 0),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-
         child: Tooltip(
-          // Tooltip to show on hover
           message: widget.name,
           child: InkWell(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             onHover: (value) {
               setState(() {
                 isHovered = value;
               });
             },
             onTap: widget.onTap,
-
-            child: Icon(widget.icon, size: 32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(widget.icon, size: 18, color: widget.color),
+                const SizedBox(height: 4),
+                Text(
+                  widget.name,
+                  style: const TextStyle(
+                    color: Color(0xFFDBDCE2),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
